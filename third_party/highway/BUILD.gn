@@ -29,6 +29,11 @@ config("libhwy_external_config") {
     # Start using `-march=z14 -mzvector` once ready.
     defines += [ "HWY_BROKEN_EMU128=0" ]
   }
+  if (target_cpu == "riscv64") {
+    # Without RVV intrinsics, Highway falls back to SCALAR (1 lane) which
+    # breaks V8's FixedTag<T, 16> usage. Force EMU128 (16-byte emulation).
+    defines += [ "HWY_BROKEN_EMU128=0" ]
+  }
   if (current_os == "aix") {
     # enable emulation until highway aix support is ready.
     defines += [ "HWY_BROKEN_EMU128=0" ]
