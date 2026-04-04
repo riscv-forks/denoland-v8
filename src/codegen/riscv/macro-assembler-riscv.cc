@@ -8207,5 +8207,14 @@ void MacroAssembler::BranchRange(Label* L, Condition cond, Register value,
 }
 
 #undef __
+
+template void MacroAssembler::FloatMinMaxHelper<float>(FPURegister, FPURegister,
+                                                       FPURegister,
+                                                       MaxMinKind);
+template void MacroAssembler::FloatMinMaxHelper<double>(FPURegister,
+                                                        FPURegister,
+                                                        FPURegister,
+                                                        MaxMinKind);
+
 }  // namespace internal
 }  // namespace v8
